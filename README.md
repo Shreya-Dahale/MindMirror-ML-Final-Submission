@@ -44,6 +44,7 @@ MindMirror_ML_Final/
 │   ├── EVALUATION_REPORT.md  # Full 28-label P/R/F1 breakdown & real failure examples
 │   └── evaluation_results.json
 ├── scripts/
+│   ├── download_models.py    # Downloads & SHA-256 verifies pre-trained model weights from GitHub Releases
 │   └── verify_end_to_end.py  # Starts live Uvicorn server, verifies /health, auth, and real journal scenarios
 ├── tests/
 │   ├── conftest.py
@@ -89,15 +90,23 @@ See [docs/EVALUATION_REPORT.md](docs/EVALUATION_REPORT.md) for per-label precisi
 ### Prerequisites
 - Python 3.11+
 
-### Installation
+### Installation & Model Download (No Retraining Required)
 ```bash
+git clone --branch final-ml-submission https://github.com/Shreya-Dahale/MindMirror-ML-Final-Submission.git
+cd MindMirror-ML-Final-Submission
+
 python -m venv .venv
 # Windows PowerShell:
 .\.venv\Scripts\Activate.ps1
 # Linux / macOS:
 # source .venv/bin/activate
 
-pip install -r requirements.txt
+pip install torch==2.5.1+cpu --index-url https://download.pytorch.org/whl/cpu
+pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements.txt
+
+# Download & SHA-256 verify trained transformer + baseline weights from GitHub Releases (v1.0.0-models)
+python scripts/download_models.py --model all
+
 cp .env.example .env
 ```
 Edit `.env` and set a strong secret for `ML_SERVICE_KEY`:
@@ -105,8 +114,8 @@ Edit `.env` and set a strong secret for `ML_SERVICE_KEY`:
 python -c "import secrets; print(secrets.token_urlsafe(32))"
 ```
 
-### Reproduce Data Cleaning, Training & Evaluation
-*(Binary weight files `*.safetensors` and `*.joblib` are excluded via `.gitignore` per Project Plan Section 8; run the scripts below to regenerate them deterministically.)*
+### Optional: Reproduce Data Cleaning, Training & Evaluation From Scratch
+*(Binary weight files `*.safetensors` and `*.joblib` are excluded via `.gitignore` per Project Plan Section 8 and published via GitHub Releases `v1.0.0-models`. You can either download them above or retrain deterministically with the commands below.)*
 
 ```bash
 python data/prepare_datasets.py

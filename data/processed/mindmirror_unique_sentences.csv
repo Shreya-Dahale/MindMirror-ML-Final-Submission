@@ -1,0 +1,197 @@
+sample_id,prompt_type,text,emotion_labels,source,review_status
+MM_SENT_0001,day,"A cool breeze was blowing when I stepped out, and it felt lovely.",joy,generated,unreviewed
+MM_SENT_0002,day,A little later another person repeated a very similar suggestion.,surprise,generated,unreviewed
+MM_SENT_0003,day,"After reaching home, I changed my clothes and rested for some time.",neutral,generated,unreviewed
+MM_SENT_0004,day,"Before sleeping, I packed my bag so that tomorrow morning would be easier.",neutral,generated,unreviewed
+MM_SENT_0005,day,"Breakfast was simple, but I enjoyed eating it quietly by the window.",joy,generated,unreviewed
+MM_SENT_0006,day,By the afternoon I developed a headache and found it hard to focus.,disappointment,generated,unreviewed
+MM_SENT_0007,day,By the end I was relieved that I had managed to finish it.,relief,generated,unreviewed
+MM_SENT_0008,day,"Dinner included one of my favourite dishes, so I was really pleased.",joy,generated,unreviewed
+MM_SENT_0009,day,During a meeting I was interrupted while explaining an idea to the team.,annoyance,generated,unreviewed
+MM_SENT_0010,day,"During the break my classmate shared some snacks with me, and I appreciated it.",gratitude,generated,unreviewed
+MM_SENT_0011,day,"During the break my colleague shared some snacks with me, and I appreciated it.",gratitude,generated,unreviewed
+MM_SENT_0012,day,During the first class I finally understood a concept that had confused me before.,realization|relief,generated,unreviewed
+MM_SENT_0013,day,"For lunch I had rice, dal and some vegetables.",neutral,generated,unreviewed
+MM_SENT_0014,day,I admired how calmly my classmate handled a difficult question from someone.,admiration,generated,unreviewed
+MM_SENT_0015,day,I admired how calmly my colleague handled a difficult question from someone.,admiration,generated,unreviewed
+MM_SENT_0016,day,I am hoping that tomorrow will feel a little calmer than today.,optimism,generated,unreviewed
+MM_SENT_0017,day,I ate idli at home and chatted with my family for a few minutes.,neutral,generated,unreviewed
+MM_SENT_0018,day,I ate lunch alone and spent a few quiet minutes away from my phone.,neutral,generated,unreviewed
+MM_SENT_0019,day,I began by checking my emails and sorting the tasks that needed attention.,neutral,generated,unreviewed
+MM_SENT_0020,day,I called a relative in the evening and was glad to hear a familiar voice.,joy,generated,unreviewed
+MM_SENT_0021,day,I completed only the important things and left the rest for later.,neutral,generated,unreviewed
+MM_SENT_0022,day,I drank a cup of coffee and packed a few things into my bag.,neutral,generated,unreviewed
+MM_SENT_0023,day,I drank some water and took a short break away from the screen.,neutral,generated,unreviewed
+MM_SENT_0024,day,I feel hopeful that I can handle the rest of the week one step at a time.,optimism,generated,unreviewed
+MM_SENT_0025,day,I felt nervous because I did not know how I would finish everything by evening.,nervousness,generated,unreviewed
+MM_SENT_0026,day,"I finished a small pending task early, and that made me feel relieved.",relief,generated,unreviewed
+MM_SENT_0027,day,I forgot one point in the middle and had to look at my notes.,embarrassment,generated,unreviewed
+MM_SENT_0028,day,"I got an auto quickly, which was a relief because I did not want to be late.",relief,generated,unreviewed
+MM_SENT_0029,day,I got up early after a proper night of sleep and felt surprisingly fresh.,joy,generated,unreviewed
+MM_SENT_0030,day,I had a practical session and carefully followed each step with my group.,neutral,generated,unreviewed
+MM_SENT_0031,day,I had dinner with my family and listened to everyone talk about their day.,neutral,generated,unreviewed
+MM_SENT_0032,day,"I had lunch with my classmate, and we laughed about a silly thing that happened earlier.",amusement|joy,generated,unreviewed
+MM_SENT_0033,day,"I had lunch with my colleague, and we laughed about a silly thing that happened earlier.",amusement|joy,generated,unreviewed
+MM_SENT_0034,day,I had toast and tea for breakfast while looking at my plan for the day.,neutral,generated,unreviewed
+MM_SENT_0035,day,I immediately informed my team and started correcting the numbers.,neutral,generated,unreviewed
+MM_SENT_0036,day,I made a short list and started with the most urgent part.,neutral,generated,unreviewed
+MM_SENT_0037,day,I made a short plan for tomorrow and set my alarm.,neutral,generated,unreviewed
+MM_SENT_0038,day,I made some poha for myself and it turned out much better than I expected.,joy|surprise,generated,unreviewed
+MM_SENT_0039,day,I managed to submit it just before the deadline and felt a wave of relief.,relief,generated,unreviewed
+MM_SENT_0040,day,I noted down the weak topics so that I could revise them this week.,neutral,generated,unreviewed
+MM_SENT_0041,day,I only had a banana because there was no time to sit down and eat properly.,disappointment,generated,unreviewed
+MM_SENT_0042,day,I politely explained that the seat was mine and showed my ticket.,neutral,generated,unreviewed
+MM_SENT_0043,day,I put my phone away for a while and sat quietly on the balcony.,neutral,generated,unreviewed
+MM_SENT_0044,day,I read a few pages of a book until I began to feel sleepy.,neutral,generated,unreviewed
+MM_SENT_0045,day,I read through the paper again to see where I had made mistakes.,neutral,generated,unreviewed
+MM_SENT_0046,day,I sat down and tried to calm myself by looking outside.,neutral,generated,unreviewed
+MM_SENT_0047,day,I sat down and worked through the remaining questions one at a time.,neutral,generated,unreviewed
+MM_SENT_0048,day,I sent the report just in time and was relieved to see it leave my inbox.,relief,generated,unreviewed
+MM_SENT_0049,day,"I shared a ride with someone I know, and we talked about ordinary things.",neutral,generated,unreviewed
+MM_SENT_0050,day,I skipped breakfast and told myself that I would eat something later.,neutral,generated,unreviewed
+MM_SENT_0051,day,"I slept through my first alarm, so I had to get ready much faster than usual.",nervousness,generated,unreviewed
+MM_SENT_0052,day,"I spent some time tidying my room, which had become quite messy.",neutral,generated,unreviewed
+MM_SENT_0053,day,I spent the first few hours quietly updating a document for my team.,neutral,generated,unreviewed
+MM_SENT_0054,day,I spent the first part of the day in the library going through my notes.,neutral,generated,unreviewed
+MM_SENT_0055,day,I spoke to my classmate for a while about our plans for the coming week.,neutral,generated,unreviewed
+MM_SENT_0056,day,I spoke to my colleague for a while about our plans for the coming week.,neutral,generated,unreviewed
+MM_SENT_0057,day,I started learning a new tool at work and was curious to see what it could do.,curiosity,generated,unreviewed
+MM_SENT_0058,day,I started the morning slowly and checked my messages before getting out of bed.,neutral,generated,unreviewed
+MM_SENT_0059,day,I stopped talking and let the discussion move to something else.,neutral,generated,unreviewed
+MM_SENT_0060,day,"I took a short break, filled my water bottle and returned to my place.",neutral,generated,unreviewed
+MM_SENT_0061,day,"I took a warm shower after getting home, and it helped me relax.",relief,generated,unreviewed
+MM_SENT_0062,day,I took the bus and listened to a few songs on the way.,neutral,generated,unreviewed
+MM_SENT_0063,day,I waited at the stop for a long time and began to get irritated.,annoyance,generated,unreviewed
+MM_SENT_0064,day,I walked part of the way and noticed that a new shop had opened near the corner.,curiosity,generated,unreviewed
+MM_SENT_0065,day,"I was happy to wake up without rushing, which does not happen to me very often.",joy,generated,unreviewed
+MM_SENT_0066,day,I was nervous because I had completed less than half of it.,nervousness,generated,unreviewed
+MM_SENT_0067,day,I was proud of myself for getting through everything on my list that mattered.,pride,generated,unreviewed
+MM_SENT_0068,day,I watched one episode of a show and then got into bed.,neutral,generated,unreviewed
+MM_SENT_0069,day,I woke up at the usual time and opened the curtains to let some light into the room.,neutral,generated,unreviewed
+MM_SENT_0070,day,I woke up before my alarm and stayed in bed for a few minutes before getting up.,neutral,generated,unreviewed
+MM_SENT_0071,day,I woke up feeling heavy and tired because I had gone to bed very late.,disappointment,generated,unreviewed
+MM_SENT_0072,day,I wrote down the things that were still pending and decided to leave them for tomorrow.,neutral,generated,unreviewed
+MM_SENT_0073,day,I wrote my original points down so that I could share them again.,neutral,generated,unreviewed
+MM_SENT_0074,day,In the afternoon I had to give a presentation in front of the whole class.,neutral,generated,unreviewed
+MM_SENT_0075,day,In the afternoon I noticed a mistake in a file that I had already sent.,nervousness|surprise,generated,unreviewed
+MM_SENT_0076,day,In the evening I helped my family prepare dinner and clean the table.,neutral,generated,unreviewed
+MM_SENT_0077,day,"It had rained at night, so the roads were still wet and muddy.",neutral,generated,unreviewed
+MM_SENT_0078,day,"It took longer than expected, and I felt bad about delaying the others.",remorse,generated,unreviewed
+MM_SENT_0079,day,"It was uncomfortably hot even in the morning, which irritated me.",annoyance,generated,unreviewed
+MM_SENT_0080,day,"It was very sunny outside, and the bright morning made me feel cheerful.",joy,generated,unreviewed
+MM_SENT_0081,day,"Later we got our test marks, and mine were lower than I had expected.",disappointment|surprise,generated,unreviewed
+MM_SENT_0082,day,"Lunch was later than usual, so I was glad when I finally sat down to eat.",relief,generated,unreviewed
+MM_SENT_0083,day,"My classmate offered to help me when I looked stuck, and I was very grateful.",gratitude,generated,unreviewed
+MM_SENT_0084,day,My classmate told me a funny story at lunch that made me laugh out loud.,amusement,generated,unreviewed
+MM_SENT_0085,day,"My colleague offered to help me when I looked stuck, and I was very grateful.",gratitude,generated,unreviewed
+MM_SENT_0086,day,My colleague told me a funny story at lunch that made me laugh out loud.,amusement,generated,unreviewed
+MM_SENT_0087,day,My first lectures went by normally and I wrote down the important points.,neutral,generated,unreviewed
+MM_SENT_0088,day,My hands were shaking a little when my name was called.,nervousness,generated,unreviewed
+MM_SENT_0089,day,"My mother had already made breakfast, and I was really thankful for that.",gratitude,generated,unreviewed
+MM_SENT_0090,day,"On the way back to my seat during a trip across town, I found someone else sitting in it.",surprise,generated,unreviewed
+MM_SENT_0091,day,"Once the corrected file was shared, I could finally relax a little.",relief,generated,unreviewed
+MM_SENT_0092,day,"Some of the errors were very simple, which made me annoyed with myself.",annoyance,generated,unreviewed
+MM_SENT_0093,day,The first meeting went on for too long and I became restless.,annoyance,generated,unreviewed
+MM_SENT_0094,day,The journey was smooth and I even managed to get a window seat.,joy,generated,unreviewed
+MM_SENT_0095,day,"The metro was crowded, so I had to stand for the whole journey.",annoyance,generated,unreviewed
+MM_SENT_0096,day,The morning session was long and I found it hard to stay interested.,disappointment,generated,unreviewed
+MM_SENT_0097,day,The noise from the street woke me up a little earlier than I had planned.,annoyance,generated,unreviewed
+MM_SENT_0098,day,The pain slowly became lighter after I had eaten something.,relief,generated,unreviewed
+MM_SENT_0099,day,"The person argued with me before finally getting up, which was irritating.",annoyance,generated,unreviewed
+MM_SENT_0100,day,"The sky was cloudy, and it looked like it might rain later in the day.",neutral,generated,unreviewed
+MM_SENT_0101,day,"The traffic hardly moved for a long stretch, and I kept worrying about the time.",nervousness,generated,unreviewed
+MM_SENT_0102,day,"The weather was pleasant, so I did not mind walking for a while.",approval,generated,unreviewed
+MM_SENT_0103,day,Then my boss gave me an urgent report along with the work I already had.,neutral,generated,unreviewed
+MM_SENT_0104,day,Then we were told that an assignment had to be submitted by the end of the day.,neutral,generated,unreviewed
+MM_SENT_0105,day,"We began a new topic in class, and I wanted to know more about how it worked.",curiosity,generated,unreviewed
+MM_SENT_0106,day,We had a short team meeting where everyone shared what they were working on.,neutral,generated,unreviewed
+MM_SENT_0107,exciting,For once I kept my phone in my bag and simply enjoyed the view.,joy,generated,unreviewed
+MM_SENT_0108,exciting,I am already looking forward to hearing everything that has happened lately.,excitement,generated,unreviewed
+MM_SENT_0109,exciting,I am grateful that we managed to spend this time with each other.,gratitude,generated,unreviewed
+MM_SENT_0110,exciting,I am hopeful that I can continue this habit over the next few days.,optimism,generated,unreviewed
+MM_SENT_0111,exciting,I am thankful that we are still close even when both of us are busy.,gratitude,generated,unreviewed
+MM_SENT_0112,exciting,I enjoyed going for a short walk in the park after a long day.,joy,generated,unreviewed
+MM_SENT_0113,exciting,I feel hopeful that I can make this a regular part of my week.,optimism,generated,unreviewed
+MM_SENT_0114,exciting,I got excited when an old friend messaged and asked to meet this weekend.,excitement,generated,unreviewed
+MM_SENT_0115,exciting,I hope we can do this again before the week ends.,desire|optimism,generated,unreviewed
+MM_SENT_0116,exciting,I looked up the route and saved a few places that I want to see.,curiosity,generated,unreviewed
+MM_SENT_0117,exciting,I lost track of time because I was enjoying it so much.,joy,generated,unreviewed
+MM_SENT_0118,exciting,I loved how the shades looked once I began mixing them.,love,generated,unreviewed
+MM_SENT_0119,exciting,I managed to walk farther than I usually do and felt proud.,pride,generated,unreviewed
+MM_SENT_0120,exciting,I really care about this friendship and want to make more time for it.,caring,generated,unreviewed
+MM_SENT_0121,exciting,I really want to try the local food when we get there.,desire,generated,unreviewed
+MM_SENT_0122,exciting,I smiled when my friend reminded me of a funny memory from the past.,amusement,generated,unreviewed
+MM_SENT_0123,exciting,I took out my colours and started with a very simple picture.,neutral,generated,unreviewed
+MM_SENT_0124,exciting,I want to go for an evening walk again this week to see it properly.,desire,generated,unreviewed
+MM_SENT_0125,exciting,I want to learn how to paint clouds in a more natural way.,curiosity|desire,generated,unreviewed
+MM_SENT_0126,exciting,I was excited to start planning a short trip for next month.,excitement,generated,unreviewed
+MM_SENT_0127,exciting,I was surprised by how different a familiar road looked in that light.,surprise,generated,unreviewed
+MM_SENT_0128,exciting,I was thankful that I had pushed myself to step outside.,gratitude,generated,unreviewed
+MM_SENT_0129,exciting,I was thrilled when I managed to win the last round.,excitement|pride,generated,unreviewed
+MM_SENT_0130,exciting,It feels good to have something fresh to look forward to.,excitement|joy,generated,unreviewed
+MM_SENT_0131,exciting,It was lovely to see everyone relaxed and sitting together.,joy|love,generated,unreviewed
+MM_SENT_0132,exciting,"It was not perfect, but I was proud that I had made something myself.",pride,generated,unreviewed
+MM_SENT_0133,exciting,Just imagining a train journey with a window seat made me happy.,joy,generated,unreviewed
+MM_SENT_0134,exciting,My body felt less stiff after moving around for a while.,relief,generated,unreviewed
+MM_SENT_0135,exciting,"My family teased me for celebrating so loudly, and even I found it funny.",amusement,generated,unreviewed
+MM_SENT_0136,exciting,My favourite part of the day was playing a board game with my family.,joy,generated,unreviewed
+MM_SENT_0137,exciting,Seeing children play happily near the path made me smile.,joy,generated,unreviewed
+MM_SENT_0138,exciting,That peaceful moment helped me feel much lighter.,relief,generated,unreviewed
+MM_SENT_0139,exciting,The most exciting thing was finally getting time to paint again.,excitement,generated,unreviewed
+MM_SENT_0140,exciting,The photos of the hills looked amazing.,admiration,generated,unreviewed
+MM_SENT_0141,exciting,"The sky had turned orange and pink, and I admired it for several minutes.",admiration,generated,unreviewed
+MM_SENT_0142,exciting,The street lights came on slowly and made the whole area look beautiful.,admiration,generated,unreviewed
+MM_SENT_0143,exciting,The sunset on the way home was the best part of my day.,joy,generated,unreviewed
+MM_SENT_0144,exciting,The trees and the cool air made the place feel very calm.,admiration,generated,unreviewed
+MM_SENT_0145,exciting,We are thinking of trying a new cafe and then going for a walk.,excitement,generated,unreviewed
+MM_SENT_0146,exciting,We have not had a proper conversation in a long time.,neutral,generated,unreviewed
+MM_SENT_0147,exciting,We kept arguing playfully about the rules and laughed the whole time.,amusement,generated,unreviewed
+MM_SENT_0148,exciting,"We still have details to decide, but I feel positive about the plan.",optimism,generated,unreviewed
+MM_SENT_0149,upset,Being interrupted in the meeting was what upset me the most.,annoyance,generated,unreviewed
+MM_SENT_0150,upset,"Even after I sat down, I stayed angry for a while.",anger,generated,unreviewed
+MM_SENT_0151,upset,Even small sounds around me started to irritate me.,annoyance,generated,unreviewed
+MM_SENT_0152,upset,For a while I worried that the next test would go the same way.,nervousness,generated,unreviewed
+MM_SENT_0153,upset,For some time I was afraid that this would affect how they trusted my work.,fear,generated,unreviewed
+MM_SENT_0154,upset,Forgetting my point during the presentation bothered me for a long time.,embarrassment,generated,unreviewed
+MM_SENT_0155,upset,Getting so much extra work at the last minute really annoyed me.,annoyance,generated,unreviewed
+MM_SENT_0156,upset,I also blamed myself a little for not starting it sooner.,remorse,generated,unreviewed
+MM_SENT_0157,upset,I am still irritated that I did not get a proper chance to finish.,annoyance,generated,unreviewed
+MM_SENT_0158,upset,I could not stop replaying the moment when I noticed the wrong numbers.,nervousness,generated,unreviewed
+MM_SENT_0159,upset,I did not like the way the discussion simply moved on without me.,disapproval,generated,unreviewed
+MM_SENT_0160,upset,I did not want to explain my score to anyone at home just yet.,embarrassment|nervousness,generated,unreviewed
+MM_SENT_0161,upset,I do not think anyone should take a reserved seat and then blame the owner.,disapproval,generated,unreviewed
+MM_SENT_0162,upset,I do not think it is fair to treat every single task as an emergency.,disapproval,generated,unreviewed
+MM_SENT_0163,upset,I felt a bit worried when the pain did not go away quickly.,nervousness,generated,unreviewed
+MM_SENT_0164,upset,I felt awkward about bringing it up again in front of everyone.,embarrassment,generated,unreviewed
+MM_SENT_0165,upset,I felt awkward when the room became silent and everyone waited for me.,embarrassment,generated,unreviewed
+MM_SENT_0166,upset,I felt guilty because someone else had to wait for my correction.,remorse,generated,unreviewed
+MM_SENT_0167,upset,I felt hurt that nobody seemed interested in hearing the rest.,sadness,generated,unreviewed
+MM_SENT_0168,upset,I felt low because I had no energy left for the things I enjoy.,sadness,generated,unreviewed
+MM_SENT_0169,upset,I felt sad that all those hours of revision did not show in the result.,sadness,generated,unreviewed
+MM_SENT_0170,upset,I felt uncomfortable because several people turned around to watch us.,embarrassment,generated,unreviewed
+MM_SENT_0171,upset,"I had been polite, but the other person answered me very rudely.",annoyance|disapproval,generated,unreviewed
+MM_SENT_0172,upset,I had made other plans for the day and suddenly all of them had to change.,disappointment,generated,unreviewed
+MM_SENT_0173,upset,I had practised that exact part several times before coming to class.,disappointment,generated,unreviewed
+MM_SENT_0174,upset,I had thought carefully about the idea and wanted to explain it fully.,disappointment,generated,unreviewed
+MM_SENT_0175,upset,I kept feeling afraid that I would submit something incomplete.,fear|nervousness,generated,unreviewed
+MM_SENT_0176,upset,I kept worrying that rushing would lead to a careless mistake.,nervousness,generated,unreviewed
+MM_SENT_0177,upset,I regret ignoring my meals and staring at the screen for so long.,remorse,generated,unreviewed
+MM_SENT_0178,upset,I regret spending so little time practising written answers.,remorse,generated,unreviewed
+MM_SENT_0179,upset,I wanted to ask for more time but felt too nervous to say it.,nervousness,generated,unreviewed
+MM_SENT_0180,upset,I was also annoyed that one person kept talking while I was speaking.,annoyance,generated,unreviewed
+MM_SENT_0181,upset,I was disappointed because I usually pay close attention to such details.,disappointment,generated,unreviewed
+MM_SENT_0182,upset,I was disappointed that I could not finish the list I had made.,disappointment,generated,unreviewed
+MM_SENT_0183,upset,I was disappointed that my earlier tasks did not seem to count.,disappointment,generated,unreviewed
+MM_SENT_0184,upset,I was nervous that the argument would become even bigger.,nervousness,generated,unreviewed
+MM_SENT_0185,upset,I was scared that people thought I had not prepared at all.,fear,generated,unreviewed
+MM_SENT_0186,upset,I was upset with myself for sending the file without checking it again.,remorse,generated,unreviewed
+MM_SENT_0187,upset,I wish I had taken one deep breath instead of rushing.,remorse,generated,unreviewed
+MM_SENT_0188,upset,I wish we had been told earlier so that I could have done it properly.,disappointment,generated,unreviewed
+MM_SENT_0189,upset,It annoyed me that the quality of my work depended on how fast I could type.,annoyance,generated,unreviewed
+MM_SENT_0190,upset,It was embarrassing to explain the mistake in front of my team.,embarrassment,generated,unreviewed
+MM_SENT_0191,upset,My boss spoke as if I had nothing else to do that day.,annoyance|disapproval,generated,unreviewed
+MM_SENT_0192,upset,My marks upset me because I had honestly put time into preparing.,disappointment,generated,unreviewed
+MM_SENT_0193,upset,The argument about my seat upset me more than I thought it would.,annoyance|surprise,generated,unreviewed
+MM_SENT_0194,upset,The headache was upsetting because it slowed down everything I tried to do.,annoyance,generated,unreviewed
+MM_SENT_0195,upset,The short notice about the assignment was the part that upset me most.,annoyance,generated,unreviewed
+MM_SENT_0196,upset,"When others started discussing their scores, I felt embarrassed and stayed quiet.",embarrassment,generated,unreviewed

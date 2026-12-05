@@ -1,0 +1,49 @@
+{
+  "model_version": "mindmirror-tfidf-logreg-v1.0.0",
+  "model_type": "baseline",
+  "architecture": "FeatureUnion(WordTFIDF(1,2)+CharTFIDF(3,5)) + OneVsRest(LogisticRegression)",
+  "labels": [
+    "admiration",
+    "amusement",
+    "anger",
+    "annoyance",
+    "approval",
+    "caring",
+    "confusion",
+    "curiosity",
+    "desire",
+    "disappointment",
+    "disapproval",
+    "disgust",
+    "embarrassment",
+    "excitement",
+    "fear",
+    "gratitude",
+    "grief",
+    "joy",
+    "love",
+    "nervousness",
+    "optimism",
+    "pride",
+    "realization",
+    "relief",
+    "remorse",
+    "sadness",
+    "surprise",
+    "neutral"
+  ],
+  "hyperparameters": {
+    "c_value": 3.0,
+    "class_weight": null,
+    "seed": 42,
+    "negation_scoping": true
+  },
+  "train_samples": 43112,
+  "validation_samples": 5410,
+  "train_time_seconds": 63.39,
+  "validation_metrics_tuned": {
+    "macro_f1": 0.467,
+    "micro_f1": 0.5596,
+    "weighted_f1": 0.5538
+  }
+}

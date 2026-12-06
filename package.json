@@ -1,0 +1,12 @@
+{
+  "name": "mindmirror",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node dev.mjs",
+    "build": "npm --prefix client run build",
+    "test:server": "npm --prefix server test",
+    "test:ml": "ml-service\\.venv\\Scripts\\python.exe -m pytest ml-service/tests"
+  }
+}

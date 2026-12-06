@@ -1,4 +1,4 @@
-# Environment & Secrets
+# Secrets & Environment
 .env
 .env.local
 .env.*.local
@@ -6,22 +6,17 @@
 *.pem
 secrets/
 
-# Virtual Environments
+# Node & Frontend
+node_modules/
+client/dist/
+server/.dev-db.json
+
+# Python & ML Weights
 .venv/
 venv/
-env/
-
-# Python caches
 __pycache__/
 *.py[cod]
-*$py.class
 .pytest_cache/
-.mypy_cache/
-.ruff_cache/
-htmlcov/
-.coverage
-
-# Large Model Weights & Checkpoints (reproducible via training/ scripts)
 *.safetensors
 *.bin
 *.pt
@@ -31,11 +26,11 @@ htmlcov/
 *.onnx
 *.joblib
 *.pkl
-models/**/checkpoint-*
+ml-service/models/**/checkpoint-*
 hf_cache/
 .cache/
 
-# Logs & OS files
+# Logs & OS
 *.log
 .DS_Store
 Thumbs.db

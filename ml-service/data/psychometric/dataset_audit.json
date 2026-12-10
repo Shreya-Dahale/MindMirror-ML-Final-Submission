@@ -1,0 +1,84 @@
+{
+  "generator": "generate_psychometric_dataset.py",
+  "seed": 42,
+  "rows": 30000,
+  "source": "synthetic (latent-trait simulation); contains no real user data",
+  "archetype_counts": {
+    "cautious_perfectionist": 3817,
+    "curious_explorer": 3786,
+    "driven_achiever": 3660,
+    "free_spirit": 3682,
+    "quiet_reflector": 3702,
+    "sensitive_empath": 3631,
+    "social_connector": 3822,
+    "steady_planner": 3900
+  },
+  "split_counts": {
+    "train": 20990,
+    "val": 4574,
+    "test": 4436
+  },
+  "careless_responders": 915,
+  "item_mean": {
+    "q01": 2.993,
+    "q02": 2.992,
+    "q03": 2.992,
+    "q04": 3.001,
+    "q05": 3.005,
+    "q06": 2.999,
+    "q07": 3.015,
+    "q08": 3.0,
+    "q09": 3.009,
+    "q10": 3.001,
+    "q11": 2.981,
+    "q12": 3.0,
+    "q13": 3.014,
+    "q14": 3.007,
+    "q15": 2.978,
+    "q16": 2.998,
+    "q17": 3.009,
+    "q18": 3.004,
+    "q19": 2.997,
+    "q20": 3.008,
+    "q21": 3.009,
+    "q22": 3.004,
+    "q23": 3.017,
+    "q24": 2.993,
+    "q25": 3.02,
+    "q26": 3.005,
+    "q27": 2.995,
+    "q28": 3.004,
+    "q29": 2.991,
+    "q30": 3.003
+  },
+  "scales": [
+    "openness",
+    "conscientiousness",
+    "extraversion",
+    "agreeableness",
+    "stability",
+    "impulsivity",
+    "procrastination",
+    "active_coping",
+    "avoidant_coping",
+    "help_seeking"
+  ],
+  "parameters": {
+    "trait_noise_sd": 0.55,
+    "behaviour_noise_sd": 0.8,
+    "loading": 0.82,
+    "careless_rate": 0.03,
+    "yea_saying_sd": 0.25,
+    "likert_cuts": [
+      -1.0,
+      -0.3,
+      0.3,
+      1.0
+    ]
+  },
+  "limitations": [
+    "Distributions follow the generator, not real people.",
+    "Archetype labels come from prototypes, not from clustering real respondents.",
+    "Model metrics on this data measure pipeline correctness, not real-world validity."
+  ]
+}

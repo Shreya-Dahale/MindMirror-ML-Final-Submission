@@ -1,0 +1,21 @@
+{
+  "model_version": "psychometric-logreg-v1.1.0",
+  "trained_at_utc": "2026-12-08T10:28:47+00:00",
+  "sklearn_version": "1.9.1",
+  "numpy_version": "2.5.3",
+  "seed": 42,
+  "data": {
+    "csv": "synthetic_respondents.csv",
+    "train": 20990,
+    "val": 4574,
+    "test": 4436,
+    "source": "synthetic (see data/psychometric/dataset_audit.json)"
+  },
+  "hyperparameters": {
+    "C": 0.01,
+    "max_iter": 3000,
+    "train_augmentation": "masked copy, 0-6 items"
+  },
+  "numpy_vs_sklearn_max_abs_prob_diff": 1.56e-06,
+  "limitations": "Trained and evaluated on simulated respondents; metrics show pipeline correctness, not real-world validity."
+}

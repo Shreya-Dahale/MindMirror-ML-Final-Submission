@@ -1,0 +1,78 @@
+{
+  "model_version": "mindmirror-distilroberta-goemotions-v1.0.0",
+  "model_type": "transformer",
+  "base_model": "distilroberta-base",
+  "labels": [
+    "admiration",
+    "amusement",
+    "anger",
+    "annoyance",
+    "approval",
+    "caring",
+    "confusion",
+    "curiosity",
+    "desire",
+    "disappointment",
+    "disapproval",
+    "disgust",
+    "embarrassment",
+    "excitement",
+    "fear",
+    "gratitude",
+    "grief",
+    "joy",
+    "love",
+    "nervousness",
+    "optimism",
+    "pride",
+    "realization",
+    "relief",
+    "remorse",
+    "sadness",
+    "surprise",
+    "neutral"
+  ],
+  "best_epoch": 3,
+  "hyperparameters": {
+    "epochs": 3,
+    "batch_size": 32,
+    "learning_rate": 5e-05,
+    "max_length": 128,
+    "max_train_samples": 20000,
+    "use_pos_weights": true,
+    "seed": 42
+  },
+  "train_samples": 20000,
+  "total_clean_train_pool": 43112,
+  "validation_samples": 5410,
+  "total_train_time_seconds": 2885.04,
+  "epoch_history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.3678,
+      "val_macro_f1_at_035": 0.4077,
+      "val_micro_f1_at_035": 0.5007,
+      "val_macro_f1_tuned": 0.4901,
+      "val_micro_f1_tuned": 0.5621,
+      "epoch_seconds": 1019.39
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.2325,
+      "val_macro_f1_at_035": 0.4583,
+      "val_micro_f1_at_035": 0.5234,
+      "val_macro_f1_tuned": 0.5236,
+      "val_micro_f1_tuned": 0.5865,
+      "epoch_seconds": 996.56
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.1959,
+      "val_macro_f1_at_035": 0.4652,
+      "val_micro_f1_at_035": 0.5242,
+      "val_macro_f1_tuned": 0.5359,
+      "val_micro_f1_tuned": 0.5961,
+      "epoch_seconds": 867.88
+    }
+  ]
+}

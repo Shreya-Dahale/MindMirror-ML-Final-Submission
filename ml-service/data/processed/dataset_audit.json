@@ -1,0 +1,195 @@
+{
+  "mindmirror_sentences": {
+    "file": "mindmirror_journal_sentence_labels.csv",
+    "raw_rows": 110000,
+    "rows_after_null_filter": 110000,
+    "null_counts": {
+      "entry_id": 0,
+      "prompt_type": 0,
+      "sentence_no": 0,
+      "text": 0,
+      "emotion_labels": 0,
+      "source": 0,
+      "review_status": 0
+    },
+    "unique_entry_ids": 5000,
+    "unique_normalized_sentences": 196,
+    "duplicate_sentence_rows_removed": 109804,
+    "duplication_factor": 561.22,
+    "label_contradictions": 0,
+    "prompt_contradictions": 0,
+    "invalid_labels_found": [],
+    "multi_label_rows_raw": 8660,
+    "multi_label_sentences_unique": 16,
+    "prompt_type_counts_unique": {
+      "day": 106,
+      "upset": 48,
+      "exciting": 42
+    },
+    "source_values": [
+      "generated"
+    ],
+    "review_status_values": [
+      "unreviewed"
+    ],
+    "labels_present_count": 25,
+    "labels_missing_from_mindmirror_csv": [
+      "confusion",
+      "disgust",
+      "grief"
+    ],
+    "label_counts_raw": {
+      "admiration": 3270,
+      "amusement": 3651,
+      "anger": 610,
+      "annoyance": 11042,
+      "approval": 844,
+      "caring": 519,
+      "curiosity": 2584,
+      "desire": 2278,
+      "disappointment": 6060,
+      "disapproval": 2161,
+      "embarrassment": 3091,
+      "excitement": 4727,
+      "fear": 908,
+      "gratitude": 4215,
+      "joy": 12886,
+      "love": 1112,
+      "nervousness": 6349,
+      "neutral": 30082,
+      "optimism": 3503,
+      "pride": 2363,
+      "realization": 441,
+      "relief": 7223,
+      "remorse": 2814,
+      "sadness": 1150,
+      "surprise": 4777
+    },
+    "label_counts_unique": {
+      "admiration": 6,
+      "amusement": 7,
+      "anger": 1,
+      "annoyance": 19,
+      "approval": 1,
+      "caring": 1,
+      "curiosity": 5,
+      "desire": 4,
+      "disappointment": 13,
+      "disapproval": 5,
+      "embarrassment": 8,
+      "excitement": 7,
+      "fear": 3,
+      "gratitude": 8,
+      "joy": 20,
+      "love": 2,
+      "nervousness": 14,
+      "neutral": 48,
+      "optimism": 6,
+      "pride": 4,
+      "realization": 1,
+      "relief": 12,
+      "remorse": 7,
+      "sadness": 3,
+      "surprise": 7
+    }
+  },
+  "mindmirror_journals": {
+    "file": "mindmirror_journals_5000.csv",
+    "total_entries": 5000,
+    "null_counts": {
+      "entry_id": 0,
+      "persona": 0,
+      "day_text": 0,
+      "upset_text": 0,
+      "exciting_text": 0,
+      "word_count": 0,
+      "day_themes": 0,
+      "upset_theme": 0,
+      "exciting_theme": 0,
+      "emotions_present": 0,
+      "positive_label_count": 0,
+      "negative_label_count": 0,
+      "source": 0,
+      "review_status": 0
+    },
+    "duplicate_entry_ids": 0,
+    "duplicate_full_journal_texts": 0,
+    "persona_counts": {
+      "student": 2500,
+      "working": 2500
+    },
+    "word_count_min": 262,
+    "word_count_max": 320,
+    "word_count_mean": 290.59,
+    "positive_label_count_mismatches": 0,
+    "negative_label_count_mismatches": 0,
+    "emotions_present_mismatches": 0,
+    "theme_occurrence_counts": {
+      "family": 883,
+      "friends": 779,
+      "health": 2754,
+      "hobbies": 816,
+      "nature": 844,
+      "studies": 4004,
+      "travel": 2950,
+      "work": 3983
+    },
+    "source_values": [
+      "generated_from_authored_sentences"
+    ],
+    "review_status_values": [
+      "unreviewed"
+    ]
+  },
+  "goemotions_simplified": {
+    "dataset": "google-research-datasets/go_emotions (simplified)",
+    "license": "Apache-2.0",
+    "label_order_verified": true,
+    "raw_split_counts": {
+      "train": 43410,
+      "validation": 5426,
+      "test": 5427
+    },
+    "cleaned_split_counts": {
+      "train": 43112,
+      "validation": 5410,
+      "test": 5421
+    },
+    "cross_split_overlaps_removed": {
+      "train_vs_validation": 46,
+      "train_vs_test": 37,
+      "train_vs_mindmirror_eval": 0,
+      "validation_vs_test": 11
+    },
+    "train_label_counts": {
+      "admiration": 4107,
+      "amusement": 2322,
+      "anger": 1562,
+      "annoyance": 2462,
+      "approval": 2930,
+      "caring": 1079,
+      "confusion": 1361,
+      "curiosity": 2183,
+      "desire": 641,
+      "disappointment": 1264,
+      "disapproval": 2018,
+      "disgust": 790,
+      "embarrassment": 302,
+      "excitement": 837,
+      "fear": 592,
+      "gratitude": 2590,
+      "grief": 77,
+      "joy": 1432,
+      "love": 2049,
+      "nervousness": 164,
+      "neutral": 14153,
+      "optimism": 1573,
+      "pride": 110,
+      "realization": 1107,
+      "relief": 153,
+      "remorse": 543,
+      "sadness": 1318,
+      "surprise": 1055
+    }
+  }
+}

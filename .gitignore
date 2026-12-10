@@ -1,0 +1,36 @@
+# Secrets & Environment
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+secrets/
+
+# Node & Frontend
+node_modules/
+client/dist/
+server/.dev-db.json
+
+# Python & ML Weights
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.h5
+*.onnx
+*.joblib
+*.pkl
+ml-service/models/**/checkpoint-*
+hf_cache/
+.cache/
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,182 @@
+{
+  "test": {
+    "n": 4436,
+    "accuracy": 0.764,
+    "macro_f1": 0.7632,
+    "top2_accuracy": 0.9175
+  },
+  "missing_answer_stress_test": {
+    "0_missing": {
+      "accuracy": 0.764,
+      "macro_f1": 0.7632
+    },
+    "3_missing": {
+      "accuracy": 0.7423,
+      "macro_f1": 0.7421
+    },
+    "6_missing": {
+      "accuracy": 0.7047,
+      "macro_f1": 0.7052
+    }
+  },
+  "baselines": {
+    "majority_class_accuracy": 0.1249,
+    "nearest_centroid_on_5_personality_scores": {
+      "accuracy": 0.7439,
+      "macro_f1": 0.7439
+    }
+  },
+  "per_class_f1": {
+    "steady_planner": 0.7523,
+    "curious_explorer": 0.663,
+    "social_connector": 0.8264,
+    "quiet_reflector": 0.7451,
+    "driven_achiever": 0.7948,
+    "sensitive_empath": 0.7815,
+    "free_spirit": 0.7541,
+    "cautious_perfectionist": 0.7887
+  },
+  "confusion_matrix": {
+    "labels": [
+      "steady_planner",
+      "curious_explorer",
+      "social_connector",
+      "quiet_reflector",
+      "driven_achiever",
+      "sensitive_empath",
+      "free_spirit",
+      "cautious_perfectionist"
+    ],
+    "matrix": [
+      [
+        413,
+        12,
+        33,
+        26,
+        40,
+        5,
+        4,
+        21
+      ],
+      [
+        9,
+        362,
+        27,
+        24,
+        22,
+        13,
+        94,
+        7
+      ],
+      [
+        17,
+        29,
+        500,
+        2,
+        9,
+        12,
+        26,
+        8
+      ],
+      [
+        41,
+        26,
+        4,
+        399,
+        5,
+        32,
+        23,
+        25
+      ],
+      [
+        39,
+        25,
+        9,
+        8,
+        428,
+        2,
+        10,
+        26
+      ],
+      [
+        5,
+        11,
+        15,
+        21,
+        2,
+        388,
+        15,
+        37
+      ],
+      [
+        2,
+        56,
+        15,
+        11,
+        4,
+        16,
+        440,
+        6
+      ],
+      [
+        18,
+        13,
+        4,
+        25,
+        20,
+        31,
+        5,
+        459
+      ]
+    ]
+  },
+  "validation_C_search": {
+    "0.003": 0.7449,
+    "0.01": 0.7473,
+    "0.03": 0.7469,
+    "0.1": 0.7466,
+    "0.3": 0.7467,
+    "1.0": 0.7468,
+    "3.0": 0.747,
+    "10.0": 0.747
+  },
+  "model_comparison_on_validation": {
+    "mlp_64_32": {
+      "val_accuracy": 0.7466,
+      "val_macro_f1": 0.7454
+    },
+    "hist_gradient_boosting": {
+      "val_accuracy": 0.7455,
+      "val_macro_f1": 0.7459
+    },
+    "logistic_regression_chosen": {
+      "val_accuracy": 0.7624,
+      "val_macro_f1": 0.7625
+    }
+  },
+  "scale_reliability_cronbach_alpha": {
+    "openness": 0.785,
+    "conscientiousness": 0.787,
+    "extraversion": 0.783,
+    "agreeableness": 0.786,
+    "stability": 0.791,
+    "impulsivity": 0.785,
+    "procrastination": 0.781,
+    "active_coping": 0.785,
+    "avoidant_coping": 0.785,
+    "help_seeking": 0.785
+  },
+  "rule_score_vs_latent_trait_correlation": {
+    "openness": 0.878,
+    "conscientiousness": 0.88,
+    "extraversion": 0.883,
+    "agreeableness": 0.877,
+    "stability": 0.882,
+    "impulsivity": 0.871,
+    "procrastination": 0.875,
+    "active_coping": 0.875,
+    "avoidant_coping": 0.88,
+    "help_seeking": 0.873
+  },
+  "caveat": "All numbers are on synthetic respondents."
+}

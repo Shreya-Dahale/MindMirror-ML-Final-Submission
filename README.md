@@ -55,3 +55,10 @@ Open **http://localhost:5173**, sign up with your own email/password or click **
 - **ML Service (`27` tests):** `cd ml-service; .\.venv\Scripts\python.exe -m pytest`
 - **Express Backend (`6` test suites):** `cd server; npm test`
 - **Frontend Production Build:** `cd client; npm run build`
+
+---
+
+## Deploying to Render + Vercel
+
+1. **Render Blueprint (`render.yaml`):** In Render → **New → Blueprint**, connect your GitHub repo. Render provisions `mindmirror-ml` and `mindmirror-api`, auto-generates `JWT_SECRET` and `ML_SERVICE_KEY`, and only asks you to paste `MONGODB_URI` (MongoDB Atlas) and `CLIENT_ORIGIN` (your Vercel URL). *(Switch `mindmirror-ml` to `plan: standard` + `MODEL_TYPE=transformer` in `render.yaml` if deploying DistilRoBERTa instead of the `<512 MB` baseline.)*
+2. **Vercel (`client/vercel.json`):** Import the same repo in Vercel with **Root Directory** = `client`, **Framework** = `Vite`, **Build Command** = `npm run build`, **Output Directory** = `dist`, and add `VITE_API_URL` (your `mindmirror-api` Render URL) and `VITE_ENABLE_DEMO_LOGIN=false`. `client/vercel.json` handles React Router SPA rewrites automatically.

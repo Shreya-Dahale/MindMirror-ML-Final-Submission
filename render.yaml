@@ -1,0 +1,67 @@
+# Render Blueprint for MindMirror Backend (Express API + FastAPI ML Service)
+# Deploy from Render Dashboard -> New -> Blueprint -> connect your GitHub repo.
+# Frontend (client/) is deployed separately on Vercel using client/vercel.json.
+
+services:
+  # 1. Python FastAPI ML/NLP Microservice
+  - type: web
+    name: mindmirror-ml
+    runtime: docker
+    rootDir: ./ml-service
+    dockerfilePath: ./Dockerfile
+    # Free tier has 512 MB RAM (fits MODEL_TYPE=baseline).
+    # For fine-tuned DistilRoBERTa (MODEL_TYPE=transformer, ~700-900 MB RAM),
+    # switch plan to "standard" (2 GB RAM) and MODEL_TYPE to "transformer".
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: "8000"
+      - key: MODEL_TYPE
+        value: baseline
+      - key: MAX_SEQUENCE_LENGTH
+        value: "128"
+      - key: MAX_TEXT_LENGTH
+        value: "20000"
+      - key: LOG_LEVEL
+        value: INFO
+      - key: ML_SERVICE_KEY
+        generateValue: true
+
+  # 2. Node.js + Express API Server
+  - type: web
+    name: mindmirror-api
+    runtime: node
+    rootDir: ./server
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DEV_FILE_DB
+        value: "false"
+      - key: ENABLE_DEMO_SEED
+        value: "false"
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ML_REQUEST_TIMEOUT_MS
+        value: "15000"
+      - key: ML_SERVICE_URL
+        fromService:
+          type: web
+          name: mindmirror-ml
+          property: url
+      - key: ML_SERVICE_KEY
+        fromService:
+          type: web
+          name: mindmirror-ml
+          envVarKey: ML_SERVICE_KEY
+      # Prompted in Render UI on Blueprint import:
+      - key: MONGODB_URI
+        sync: false
+      - key: CLIENT_ORIGIN
+        sync: false

@@ -48,12 +48,12 @@ services:
       - key: JWT_SECRET
         generateValue: true
       - key: ML_REQUEST_TIMEOUT_MS
-        value: "15000"
+        value: "60000"
       - key: ML_SERVICE_URL
         fromService:
           type: web
           name: mindmirror-ml
-          property: url
+          envVarKey: RENDER_EXTERNAL_URL
       - key: ML_SERVICE_KEY
         fromService:
           type: web
@@ -83,4 +83,4 @@ services:
         fromService:
           type: web
           name: mindmirror-api
-          property: url
+          envVarKey: RENDER_EXTERNAL_URL

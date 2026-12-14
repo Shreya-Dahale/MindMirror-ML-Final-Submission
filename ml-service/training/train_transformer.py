@@ -142,6 +142,23 @@ def rare_preserving_subsample(
     return df.iloc[selected].reset_index(drop=True), y[selected]
 
 
+def load_extra_rows(path: Path) -> tuple[list[str], np.ndarray]:
+    """Read extra labelled sentences, failing loudly on labels the model does not know.
+
+    Rows should be single sentences, because inference scores one sentence at a time.
+    """
+    df = pd.read_csv(path).dropna(subset=["text", "emotion_labels"])
+    unknown = {
+        label.strip()
+        for raw in df["emotion_labels"].astype(str)
+        for label in raw.split("|")
+        if label.strip() not in LABEL_TO_INDEX
+    }
+    if unknown:
+        raise ValueError(f"Unknown emotion labels in {path}: {sorted(unknown)}")
+    return df["text"].astype(str).tolist(), encode_pipe_labels(df["emotion_labels"].astype(str).tolist())
+
+
 def compute_pos_weights(y_train: np.ndarray, max_weight: float = 5.0) -> torch.Tensor:
     """Compute bounded positive class weights for multi-label BCEWithLogitsLoss."""
     pos_counts = np.maximum(y_train.sum(axis=0), 1.0)
@@ -201,10 +218,17 @@ def main() -> None:
     parser.add_argument("--max-train-samples", type=int, default=18000, help="0 means full train set")
     parser.add_argument("--use-pos-weights", action="store_true")
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument(
+        "--extra-train-csv",
+        type=Path,
+        help="Your own labelled sentences (columns: text, emotion_labels; labels joined with |)",
+    )
+    parser.add_argument("--output-dir", type=Path, default=TRANSFORMER_OUT_DIR)
     args = parser.parse_args()
+    out_dir: Path = args.output_dir
 
     set_seed(args.seed)
-    TRANSFORMER_OUT_DIR.mkdir(parents=True, exist_ok=True)
+    out_dir.mkdir(parents=True, exist_ok=True)
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
     if device == "cpu":
@@ -220,6 +244,12 @@ def main() -> None:
     )
 
     train_texts = train_df["text"].astype(str).tolist()
+    extra_count = 0
+    if args.extra_train_csv:
+        extra_texts, y_extra = load_extra_rows(args.extra_train_csv)
+        extra_count = len(extra_texts)
+        train_texts += extra_texts
+        y_train = np.vstack([y_train, y_extra])
     val_texts = val_df["text"].astype(str).tolist()
     y_val = encode_pipe_labels(val_df["emotion_labels"].astype(str).tolist())
 
@@ -313,12 +343,12 @@ def main() -> None:
         if selection_score > best_score:
             best_score = selection_score
             best_epoch = epoch
-            model.save_pretrained(str(TRANSFORMER_OUT_DIR))
-            tokenizer.save_pretrained(str(TRANSFORMER_OUT_DIR))
-            (TRANSFORMER_OUT_DIR / "thresholds.json").write_text(
+            model.save_pretrained(str(out_dir))
+            tokenizer.save_pretrained(str(out_dir))
+            (out_dir / "thresholds.json").write_text(
                 json.dumps(tuned_thr, indent=2), encoding="utf-8"
             )
-            print(f"  -> Saved new best checkpoint (epoch {epoch}) to {TRANSFORMER_OUT_DIR}", flush=True)
+            print(f"  -> Saved new best checkpoint (epoch {epoch}) to {out_dir}", flush=True)
 
     total_seconds = round(time.time() - t_start, 2)
     metadata = {
@@ -337,12 +367,13 @@ def main() -> None:
             "seed": args.seed,
         },
         "train_samples": len(train_texts),
+        "extra_train_samples": extra_count,
         "total_clean_train_pool": len(y_train_full),
         "validation_samples": len(val_texts),
         "total_train_time_seconds": total_seconds,
         "epoch_history": history,
     }
-    (TRANSFORMER_OUT_DIR / "model_metadata.json").write_text(
+    (out_dir / "model_metadata.json").write_text(
         json.dumps(metadata, indent=2), encoding="utf-8"
     )
     print(f"Training finished in {total_seconds}s. Best epoch: {best_epoch}", flush=True)

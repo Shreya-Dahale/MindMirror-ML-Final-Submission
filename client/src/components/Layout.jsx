@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { NavLink, useLocation } from "react-router-dom";
+import React, { useEffect, useState } from "react";
+import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import {
   AppBar,
   Box,
@@ -13,8 +13,10 @@ import {
   ListItemText,
   Stack,
   Toolbar,
+  Tooltip,
   Typography,
 } from "@mui/material";
+import SearchIcon from "@mui/icons-material/Search";
 import MenuIcon from "@mui/icons-material/Menu";
 import DashboardIcon from "@mui/icons-material/Dashboard";
 import EditNoteIcon from "@mui/icons-material/EditNote";
@@ -24,6 +26,8 @@ import PsychologyOutlinedIcon from "@mui/icons-material/PsychologyOutlined";
 import SettingsIcon from "@mui/icons-material/Settings";
 import LogoutIcon from "@mui/icons-material/Logout";
 import HelpButton from "./HelpButton";
+import Footer from "./Footer";
+import { ColorModeToggle } from "../theme/ColorMode";
 import { useAuth } from "../context/AuthContext";
 
 const NAV_ITEMS = [
@@ -39,6 +43,21 @@ export default function Layout({ children }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const location = useLocation();
   const { logout } = useAuth();
+  const navigate = useNavigate();
+
+  const openSearch = () => navigate("/history", { state: { focusSearch: Date.now() } });
+
+  // "/" jumps to diary search, unless the person is typing or a dialog is open.
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.target.closest?.("input, textarea, select, [contenteditable], [role=dialog]")) return;
+      e.preventDefault();
+      navigate("/history", { state: { focusSearch: Date.now() } });
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [navigate]);
 
   return (
     <Box sx={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
@@ -69,7 +88,7 @@ export default function Layout({ children }) {
               aria-label="Open navigation menu"
               edge="start"
               onClick={() => setDrawerOpen(true)}
-              sx={{ display: { md: "none" } }}
+              sx={{ display: { lg: "none" } }}
             >
               <MenuIcon />
             </IconButton>
@@ -92,7 +111,7 @@ export default function Layout({ children }) {
           <Box
             component="nav"
             aria-label="Primary"
-            sx={{ display: { xs: "none", md: "flex" }, gap: 0.5, alignItems: "center" }}
+            sx={{ display: { xs: "none", lg: "flex" }, gap: 0.5, alignItems: "center" }}
           >
             {NAV_ITEMS.map((item) => {
               const active = location.pathname.startsWith(item.to);
@@ -120,6 +139,12 @@ export default function Layout({ children }) {
           </Box>
 
           <Stack direction="row" spacing={1} alignItems="center">
+            <Tooltip title="Search your entries ( / )">
+              <IconButton aria-label="Search your entries" onClick={openSearch} sx={{ display: { xs: "none", sm: "inline-flex" } }}>
+                <SearchIcon />
+              </IconButton>
+            </Tooltip>
+            <ColorModeToggle />
             <HelpButton />
             <Button
               type="button"
@@ -128,7 +153,7 @@ export default function Layout({ children }) {
               color="secondary"
               startIcon={<LogoutIcon aria-hidden="true" />}
               onClick={logout}
-              sx={{ whiteSpace: "nowrap", display: { xs: "none", sm: "inline-flex" } }}
+              sx={{ whiteSpace: "nowrap", display: { xs: "none", xl: "inline-flex" } }}
             >
               Sign out
             </Button>
@@ -174,6 +199,18 @@ export default function Layout({ children }) {
             <ListItemButton
               onClick={() => {
                 setDrawerOpen(false);
+                openSearch();
+              }}
+              sx={{ borderRadius: 1, mt: 1 }}
+            >
+              <ListItemIcon sx={{ minWidth: 34, color: "primary.main" }}>
+                <SearchIcon fontSize="small" />
+              </ListItemIcon>
+              <ListItemText primary="Search entries" />
+            </ListItemButton>
+            <ListItemButton
+              onClick={() => {
+                setDrawerOpen(false);
                 logout();
               }}
               sx={{ borderRadius: 1, mt: 1 }}
@@ -197,24 +234,7 @@ export default function Layout({ children }) {
         {children}
       </Container>
 
-      <Box
-        component="footer"
-        sx={{
-          borderTop: "1px solid",
-          borderColor: "divider",
-          backgroundColor: "background.paper",
-          py: 2,
-          px: 2,
-        }}
-      >
-        <Container maxWidth="lg">
-          <Typography variant="caption" color="text.secondary" display="block">
-            MindMirror (Adults 18+, English) — Self-awareness tool only. Emotion percentages, tone
-            splits, Happiness Index, and Tension Signal are experimental indicators, not clinical
-            diagnoses.
-          </Typography>
-        </Container>
-      </Box>
+      <Footer />
     </Box>
   );
 }

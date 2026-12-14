@@ -20,6 +20,7 @@ import {
 import VisibilityIcon from "@mui/icons-material/Visibility";
 import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
 import { useAuth } from "../context/AuthContext";
+import { ColorModeToggle } from "../theme/ColorMode";
 import HelpButton from "../components/HelpButton";
 
 export default function Login() {
@@ -110,7 +111,10 @@ export default function Login() {
     <Container maxWidth="sm" sx={{ py: { xs: 4, md: 6 } }}>
       <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2.5 }}>
         <Typography variant="h2">MindMirror</Typography>
-        <HelpButton />
+        <Stack direction="row" spacing={1} alignItems="center">
+          <ColorModeToggle />
+          <HelpButton />
+        </Stack>
       </Stack>
 
       <Paper sx={{ p: { xs: 3, sm: 4 } }}>

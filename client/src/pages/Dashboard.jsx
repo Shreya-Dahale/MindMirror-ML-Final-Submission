@@ -15,6 +15,7 @@ import {
   ToggleButtonGroup,
   Tooltip,
   Typography,
+  useTheme,
 } from "@mui/material";
 import { LineChart } from "@mui/x-charts/LineChart";
 import { PieChart } from "@mui/x-charts/PieChart";
@@ -97,6 +98,7 @@ function formatActivityTime(localDate, createdAt) {
 }
 
 export default function Dashboard() {
+  const chart = useTheme().palette.chart;
   const { profile } = useAuth();
   const [rangeDays, setRangeDays] = useState(7);
   const [data, setData] = useState(null);
@@ -163,12 +165,12 @@ export default function Dashboard() {
       ) / 10;
 
     return [
-      { id: "positive", label: "Positive", value: avgKey("positive"), color: UI.chartLine },
+      { id: "positive", label: "Positive", value: avgKey("positive"), color: chart.chartLine },
       { id: "negative", label: "Negative", value: avgKey("negative"), color: "#F2A7C3" },
       { id: "neutral", label: "Neutral", value: avgKey("neutral"), color: "#A9C6F0" },
       { id: "unclear", label: "Unclear", value: avgKey("unclear"), color: "#CDB8EC" },
     ];
-  }, [metrics]);
+  }, [metrics, chart]);
 
   const dominantTone = useMemo(() => {
     if (!toneAverages) return null;
@@ -468,12 +470,12 @@ export default function Dashboard() {
             }}
           >
             <svg width="108" height="78" viewBox="0 0 110 80" fill="none" aria-hidden="true">
-              <rect x="12" y="54" width="86" height="14" rx="4" fill="#E6E1FA" stroke="#B9ABEA" />
-              <rect x="16" y="42" width="76" height="12" rx="3" fill="#FDFBFF" stroke="#E3DAF2" />
-              <path d="M26 42V28H42V42" fill="#E3DAF2" />
+              <rect x="12" y="54" width="86" height="14" rx="4" fill={COMFORT_COLORS.pastelSage} stroke="#B9ABEA" />
+              <rect x="16" y="42" width="76" height="12" rx="3" fill={COMFORT_COLORS.cream} stroke={COMFORT_COLORS.softSand} />
+              <path d="M26 42V28H42V42" fill={COMFORT_COLORS.pastelLavender} />
               <path d="M34 28C34 20 28 15 22 14C22 21 27 26 34 28Z" fill={UI.chartLine} />
               <path d="M34 24C34 16 40 11 46 10C46 17 41 22 34 24Z" fill="#B9ABEA" />
-              <rect x="64" y="24" width="22" height="18" rx="4" fill="#FBDDE8" stroke="#D98AAB" />
+              <rect x="64" y="24" width="22" height="18" rx="4" fill={COMFORT_COLORS.pastelPeach} stroke="#D98AAB" />
               <path d="M86 28H90C92 28 93 30 93 32C93 34 92 36 90 36H86" stroke="#D98AAB" strokeWidth="2" />
             </svg>
           </Paper>
@@ -561,14 +563,14 @@ export default function Dashboard() {
                       {
                         data: happinessSeries,
                         label: "Happiness Index",
-                        color: COMFORT_COLORS.deepSage,
+                        color: chart.deepSage,
                         area: true,
                         connectNulls: true,
                       },
                       {
                         data: tensionSeries,
                         label: "Tension Signal",
-                        color: UI.inkBlue,
+                        color: chart.inkBlue,
                         connectNulls: true,
                       },
                     ]}

@@ -11,6 +11,7 @@ import {
   Typography,
 } from "@mui/material";
 import { useAuth } from "../context/AuthContext";
+import { ColorModeToggle } from "../theme/ColorMode";
 import HelpButton from "../components/HelpButton";
 
 export default function ConsentGate() {
@@ -41,7 +42,10 @@ export default function ConsentGate() {
     <Container maxWidth="sm" sx={{ py: 5 }}>
       <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>
         <Typography variant="h2">MindMirror</Typography>
-        <HelpButton />
+        <Stack direction="row" spacing={1} alignItems="center">
+          <ColorModeToggle />
+          <HelpButton />
+        </Stack>
       </Stack>
 
       <Paper sx={{ p: { xs: 3, sm: 4 } }}>

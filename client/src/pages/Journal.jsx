@@ -11,6 +11,7 @@ import {
   Stack,
   TextField,
   Typography,
+  useTheme,
 } from "@mui/material";
 import { PieChart } from "@mui/x-charts/PieChart";
 import AddIcon from "@mui/icons-material/Add";
@@ -40,7 +41,7 @@ const SESSION_DRAFT_KEY = "mindmirror_session_draft";
 const MAX_PROMPT_CHARS = 5000;
 
 const DONUT_PALETTE = [
-  UI.chartLine, // sage
+  "chartLine", // resolved per color mode
   "#F2A7C3", // warm peach
   "#A9C6F0", // soft slate blue
   "#CDB8EC", // lavender
@@ -141,6 +142,7 @@ function PromptCard({ number, title, optional, placeholder, value, onChange, inp
 }
 
 export default function Journal() {
+  const chart = useTheme().palette.chart;
   const [dayText, setDayText] = useState("");
   const [upsetText, setUpsetText] = useState("");
   const [excitingText, setExcitingText] = useState("");
@@ -269,7 +271,7 @@ export default function Journal() {
     id: item.label,
     value: Number(item.percentage),
     label: item.label.charAt(0).toUpperCase() + item.label.slice(1),
-    color: DONUT_PALETTE[idx % DONUT_PALETTE.length],
+    color: idx % DONUT_PALETTE.length === 0 ? chart.chartLine : DONUT_PALETTE[idx % DONUT_PALETTE.length],
   }));
   if (remainingPct > 0.5 && detectedEmotions.length > 4) {
     donutData.push({

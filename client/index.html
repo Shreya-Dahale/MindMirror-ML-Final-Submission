@@ -3,6 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Paint the right background before React loads, to avoid a white flash in dark mode. -->
+    <script>
+      (function () {
+        var mode = null;
+        try { mode = localStorage.getItem("mindmirror_color_mode"); } catch (e) {}
+        if (!mode) mode = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        if (mode === "dark") document.write("<style>html{color-scheme:dark}body{background:#19161D}</style>");
+      })();
+    </script>
     <title>MindMirror — Guided Mood & Well-Being Journal</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

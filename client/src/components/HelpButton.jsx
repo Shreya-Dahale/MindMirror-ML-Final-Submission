@@ -29,6 +29,7 @@ export default function HelpButton({ variant = "outlined", size = "small" }) {
           borderColor: "error.main",
           fontWeight: 600,
           whiteSpace: "nowrap",
+          px: { xs: 1.5, sm: 2.75 },
         }}
       >
         Help & Support

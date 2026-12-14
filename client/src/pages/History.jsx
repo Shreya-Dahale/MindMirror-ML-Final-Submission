@@ -1,4 +1,5 @@
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useLocation, useSearchParams } from "react-router-dom";
 import {
   Alert,
   Box,
@@ -33,6 +34,7 @@ import HomeOutlinedIcon from "@mui/icons-material/HomeOutlined";
 import LabelOutlinedIcon from "@mui/icons-material/LabelOutlined";
 import PaletteOutlinedIcon from "@mui/icons-material/PaletteOutlined";
 import ParkOutlinedIcon from "@mui/icons-material/ParkOutlined";
+import CloseIcon from "@mui/icons-material/Close";
 import RefreshIcon from "@mui/icons-material/Refresh";
 import SchoolOutlinedIcon from "@mui/icons-material/SchoolOutlined";
 import SearchIcon from "@mui/icons-material/Search";
@@ -97,6 +99,44 @@ function getDateDaysAgoIso(daysAgo) {
   ).padStart(2, "0")}`;
 }
 
+const PROMPTS = [
+  ["dayText", "What did you do today?"],
+  ["upsetText", "What upset you?"],
+  ["excitingText", "What did you find exciting?"],
+];
+
+const escapeRegExp = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+function highlight(text, query) {
+  if (!query) return text;
+  return String(text)
+    .split(new RegExp(`(${escapeRegExp(query)})`, "gi"))
+    .map((part, i) =>
+      i % 2 ? (
+        <Box component="mark" key={i} sx={{ bgcolor: "#F3D57A", color: "#231B10", borderRadius: "2px" }}>
+          {part}
+        </Box>
+      ) : (
+        part
+      )
+    );
+}
+
+// Show the part of the entry that matched, even when it is deep in the second or third answer.
+function findSnippet(entry, query) {
+  const q = query.toLowerCase();
+  for (const [key, prompt] of PROMPTS) {
+    const text = entry[key] || "";
+    const at = text.toLowerCase().indexOf(q);
+    if (at >= 0) {
+      // Begin the excerpt on a whole word.
+      const start = at > 40 ? text.lastIndexOf(" ", at - 30) + 1 : 0;
+      return { prompt, text: `${start > 0 ? "… " : ""}${text.slice(start)}` };
+    }
+  }
+  return null;
+}
+
 export default function History() {
   const [journals, setJournals] = useState([]);
   const [dailySummaries, setDailySummaries] = useState([]);
@@ -104,7 +144,10 @@ export default function History() {
   const [error, setError] = useState("");
   const [retryingId, setRetryingId] = useState(null);
 
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [searchQuery, setSearchQuery] = useState(() => searchParams.get("q") || "");
+  const searchRef = useRef(null);
+  const location = useLocation();
   const [dateFilter, setDateFilter] = useState("all");
   const [page, setPage] = useState(1);
 
@@ -135,6 +178,17 @@ export default function History() {
   useEffect(() => {
     loadData();
   }, [loadData]);
+
+  useEffect(() => {
+    if (!loading && location.state?.focusSearch) searchRef.current?.focus();
+  }, [loading, location.state?.focusSearch]);
+
+  // Keep the query in the address so a refresh or the back button doesn't lose it.
+  useEffect(() => {
+    const q = searchQuery.trim();
+    if (q === (searchParams.get("q") || "")) return;
+    setSearchParams(q ? { q } : {}, { replace: true, state: location.state });
+  }, [searchQuery, searchParams, setSearchParams, location.state]);
 
   const summaryByDate = useMemo(
     () => new Map(dailySummaries.map((s) => [s.localDate, s])),
@@ -296,22 +350,6 @@ export default function History() {
           spacing={1.5}
           alignItems={{ sm: "center" }}
         >
-          <TextField
-            size="small"
-            placeholder="Search your journals..."
-            aria-label="Search your journals"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            sx={{ minWidth: { sm: 230 } }}
-            InputProps={{
-              startAdornment: (
-                <InputAdornment position="start">
-                  <SearchIcon fontSize="small" color="action" />
-                </InputAdornment>
-              ),
-            }}
-          />
-
           <Select
             size="small"
             value={dateFilter}
@@ -342,6 +380,44 @@ export default function History() {
         </Stack>
       </Stack>
 
+      <Box component="search">
+        <TextField
+          fullWidth
+          inputRef={searchRef}
+          placeholder="Search words, themes or feelings"
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          onKeyDown={(e) => e.key === "Escape" && setSearchQuery("")}
+          inputProps={{ "aria-label": "Search your journals" }}
+          InputProps={{
+            startAdornment: (
+              <InputAdornment position="start">
+                <SearchIcon color="action" />
+              </InputAdornment>
+            ),
+            endAdornment: searchQuery && (
+              <InputAdornment position="end">
+                <IconButton
+                  size="small"
+                  aria-label="Clear search"
+                  onClick={() => {
+                    setSearchQuery("");
+                    searchRef.current?.focus();
+                  }}
+                >
+                  <CloseIcon fontSize="small" />
+                </IconButton>
+              </InputAdornment>
+            ),
+          }}
+        />
+        {searchQuery.trim() && (
+          <Typography variant="body2" role="status" sx={{ mt: 0.75 }}>
+            {filteredJournals.length} {filteredJournals.length === 1 ? "entry matches" : "entries match"}
+          </Typography>
+        )}
+      </Box>
+
       {error && <Alert severity="error">{error}</Alert>}
 
       {journals.length === 0 ? (
@@ -359,14 +435,17 @@ export default function History() {
             No matching entries
           </Typography>
           <Typography variant="body2">
-            Try clearing your search query or selecting &ldquo;All Dates&rdquo;.
+            Try a shorter word, or choose &ldquo;All Dates&rdquo;.
           </Typography>
         </Paper>
       ) : (
         <>
           <Stack spacing={1.75}>
             {pageEntries.map((entry) => {
+              const query = searchQuery.trim();
+              const match = query ? findSnippet(entry, query) : null;
               const previewText =
+                match?.text ||
                 entry.dayText || entry.upsetText || entry.excitingText || "No text provided.";
               const topEmotions = (entry.analysis?.detectedEmotions || []).slice(0, 3);
               const themes = entry.analysis?.themes?.all || [];
@@ -428,6 +507,11 @@ export default function History() {
                         pl: { md: 2.5 },
                       }}
                     >
+                      {match && (
+                        <Typography variant="caption" color="text.secondary" display="block">
+                          Found in “{match.prompt}”
+                        </Typography>
+                      )}
                       <Typography
                         variant="body2"
                         sx={{
@@ -439,7 +523,7 @@ export default function History() {
                           mb: 1,
                         }}
                       >
-                        {previewText}
+                        {highlight(previewText, query)}
                       </Typography>
                       <Button
                         size="small"

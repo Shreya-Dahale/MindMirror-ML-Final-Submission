@@ -251,11 +251,6 @@ export default function Dashboard() {
         </Stack>
 
         <Stack direction="row" spacing={1.5} alignItems="center" flexWrap="wrap">
-          {metrics.length === 0 && (
-            <Button variant="outlined" onClick={handleSeedDemo} disabled={seeding}>
-              {seeding ? "Loading sample..." : "Load fictional sample history"}
-            </Button>
-          )}
           <Button
             component={RouterLink}
             to="/journal"

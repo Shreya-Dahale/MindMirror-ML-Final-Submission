@@ -2,7 +2,8 @@
 
 **An emotion-aware journaling and personality profiling application that helps adults understand their emotional patterns and behaviour over time.**
 
-[Live Demo](https://mindmirror-web-vpha.onrender.com/login)
+Find live demo link below:
+[https://mindmirror-web-vpha.onrender.com/login](https://mindmirror-web-vpha.onrender.com/login)
 
 MindMirror combines guided journaling, NLP-based emotion analysis and a personality assessment to help users reflect on their thoughts, emotions and everyday behaviour.
 
@@ -16,8 +17,6 @@ You can explore the application using the shared demo account:
 |---|---|
 | Email | `demo@mindmirror.com` |
 | Password | `123456` |
-
-Alternatively, click **Continue with Demo Account** on the login page.
 
 Once logged in, click **Load fictional sample history** on the Dashboard to explore mood trends, recurring themes and calendar activity without having to create journal entries yourself.
 
